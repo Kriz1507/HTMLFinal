@@ -35,7 +35,11 @@ app.get('/', function(req, res) {
     res.sendFile(__dirname + '/index.html');
 });
 
-
+app.get('/:archivo.html', function(req, res) {
+    res.sendFile(req.params.archivo + '.html', {
+        root: __dirname
+    });
+});
 
 
 app.get('/usuarios', function(req, res) {
