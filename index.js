@@ -183,6 +183,32 @@ app.post("/eliminar/:dni", function(req, res) {
 
 
 
+app.post("/login", function(req, res) {
+    const { usuario, password } = req.body;
+
+    let consulta = "SELECT * FROM academia WHERE usuario = ? AND password = ?";
+
+    conexion.query(consulta, [usuario, password], function(error, resultados) {
+        if (error) {
+            console.error(error);
+            return res.status(500).send("Error al validar usuario");
+        }
+
+        if (resultados.length === 1) {
+            res.redirect("/pagina.html");
+        } else {
+            res.send(`
+                <script>
+                    alert("Usuario o contraseña incorrectos");
+                    window.location.href = "/login.html";
+                </script>
+            `);
+        }
+    });
+});
+
+
+
 app.listen(process.env.PORT || 3000, function() {
     console.log("Servidor creado en localhost");
 });
