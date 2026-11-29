@@ -195,7 +195,7 @@ app.post("/login", function(req, res) {
         }
 
         if (resultados.length === 1) {
-            res.redirect("/pagina.html");
+            res.redirect("/index.html");
         } else {
             res.send(`
                 <script>
